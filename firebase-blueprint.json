@@ -1,0 +1,290 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique identifier for the user" },
+        "email": { "type": "string", "format": "email", "description": "User's email address" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "photoURL": { "type": "string", "description": "User's profile photo URL" },
+        "role": { "type": "string", "enum": ["client", "creator", "admin"], "description": "User's role in the platform" },
+        "category": { "type": "string", "description": "Creator's content category" },
+        "popularity": { "type": "number", "description": "Follower count or popularity score" },
+        "city": { "type": "string", "description": "User's city" },
+        "bio": { "type": "string", "description": "User's bio" },
+        "rating": { "type": "number", "description": "User's rating" },
+        "latitude": { "type": "number", "description": "User's latitude for distance filtering" },
+        "longitude": { "type": "number", "description": "User's longitude for distance filtering" },
+        "phone": { "type": "string", "description": "User's phone number" },
+        "portfolioUrl": { "type": "string", "description": "Creator's portfolio URL" },
+        "socialHandle": { "type": "string", "description": "Creator's social handle" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Contact form submissions from local businesses",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Contact person's name" },
+        "email": { "type": "string", "format": "email", "description": "Contact person's email" },
+        "businessName": { "type": "string", "description": "Name of the local business" },
+        "message": { "type": "string", "description": "Message from the business" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the lead was created" },
+        "status": { "type": "string", "enum": ["new", "contacted", "closed"], "description": "Current status of the lead" }
+      },
+      "required": ["name", "email", "businessName", "createdAt"]
+    },
+    "CreatorApplication": {
+      "title": "CreatorApplication",
+      "description": "Application form submissions from creators",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "User ID of the creator if logged in" },
+        "name": { "type": "string", "description": "Creator's full name" },
+        "email": { "type": "string", "format": "email", "description": "Creator's email" },
+        "phone": { "type": "string", "description": "Creator's phone number" },
+        "portfolioUrl": { "type": "string", "description": "Link to creator's portfolio" },
+        "socialHandle": { "type": "string", "description": "Creator's primary social handle" },
+        "experience": { "type": "string", "description": "Creator's experience summary" },
+        "city": { "type": "string", "description": "Creator's city" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the application was created" },
+        "status": { "type": "string", "enum": ["pending", "reviewed", "accepted", "rejected"], "description": "Current status of the application" }
+      },
+      "required": ["name", "email", "portfolioUrl", "socialHandle", "createdAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment records for creators",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "User ID of the creator" },
+        "amount": { "type": "number", "description": "Payment amount" },
+        "currency": { "type": "string", "description": "Currency code" },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed"], "description": "Payment status" },
+        "description": { "type": "string", "description": "Payment description" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the payment was recorded" }
+      },
+      "required": ["uid", "amount", "status", "createdAt"]
+    },
+    "CampaignBrief": {
+      "title": "CampaignBrief",
+      "description": "Campaign briefs created by clients",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "description": "User ID of the client who created the brief" },
+        "title": { "type": "string", "description": "Campaign title" },
+        "description": { "type": "string", "description": "Campaign description" },
+        "requirements": { "type": "string", "description": "Campaign requirements" },
+        "budget": { "type": "number", "description": "Campaign budget" },
+        "status": { "type": "string", "enum": ["active", "completed", "draft"], "description": "Campaign status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the brief was created" },
+        "deadline": { "type": "string", "format": "date-time", "description": "Campaign deadline" }
+      },
+      "required": ["clientId", "title", "description", "status", "createdAt", "deadline", "budget", "requirements"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notifications for users",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "User ID of the recipient" },
+        "title": { "type": "string", "description": "Notification title" },
+        "message": { "type": "string", "description": "Notification message" },
+        "type": { "type": "string", "enum": ["info", "success", "warning", "error"], "description": "Type of notification" },
+        "read": { "type": "boolean", "description": "Whether the notification has been read" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the notification was created" },
+        "link": { "type": "string", "description": "Optional link to navigate to" }
+      },
+      "required": ["uid", "title", "message", "type", "read", "createdAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "Conversation between two users",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array", "items": { "type": "string" }, "description": "User IDs of the participants" },
+        "lastMessage": { "type": "string", "description": "The last message sent in the chat" },
+        "lastMessageAt": { "type": "string", "format": "date-time", "description": "When the last message was sent" },
+        "briefId": { "type": "string", "description": "Optional brief ID this chat is linked to" }
+      },
+      "required": ["participants", "lastMessageAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual message in a chat",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string", "description": "ID of the chat this message belongs to" },
+        "senderId": { "type": "string", "description": "User ID of the sender" },
+        "text": { "type": "string", "description": "Message text" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the message was sent" },
+        "read": { "type": "boolean", "description": "Whether the message has been read" }
+      },
+      "required": ["chatId", "senderId", "text", "createdAt", "read"]
+    },
+    "Block": {
+      "title": "Block",
+      "description": "User block record",
+      "type": "object",
+      "properties": {
+        "blockerId": { "type": "string", "description": "User ID who is blocking" },
+        "blockedId": { "type": "string", "description": "User ID who is being blocked" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the block was created" }
+      },
+      "required": ["blockerId", "blockedId", "createdAt"]
+    },
+    "AdTemplate": {
+      "title": "AdTemplate",
+      "description": "Pre-set ad spot templates",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Template name" },
+        "description": { "type": "string", "description": "Template description" },
+        "price": { "type": "number", "description": "Base price for this template" },
+        "platform": { "type": "string", "enum": ["Instagram", "TikTok", "YouTube", "Facebook", "Other"] },
+        "type": { "type": "string", "enum": ["Video", "Post", "Story", "Reel"] }
+      },
+      "required": ["name", "description", "price", "platform", "type"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Creator booking record",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "description": "User ID of the client" },
+        "creatorId": { "type": "string", "description": "User ID of the creator" },
+        "templateId": { "type": "string", "description": "ID of the selected template" },
+        "scheduledDate": { "type": "string", "format": "date-time", "description": "Scheduled date for the post" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "paid"] },
+        "amount": { "type": "number", "description": "Total amount paid" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "creatorId", "templateId", "scheduledDate", "status", "paymentStatus", "amount", "createdAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User's favorite creator record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "User ID of the client who favorited" },
+        "creatorId": { "type": "string", "description": "User ID of the creator who was favorited" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the favorite was added" }
+      },
+      "required": ["userId", "creatorId", "createdAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Represents a specific content creation task assigned to a creator.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "description": "User ID of the client who created the task" },
+        "creatorId": { "type": "string", "description": "User ID of the creator assigned to the task" },
+        "title": { "type": "string", "description": "Task title" },
+        "description": { "type": "string", "description": "Task description" },
+        "deadline": { "type": "string", "format": "date-time", "description": "Task deadline" },
+        "budget": { "type": "number", "description": "Task budget" },
+        "status": { "type": "string", "enum": ["pending", "in-progress", "review", "completed", "cancelled"], "description": "Task status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the task was created" },
+        "campaignBriefId": { "type": "string", "description": "Optional brief ID this task is linked to" }
+      },
+      "required": ["clientId", "creatorId", "title", "description", "deadline", "budget", "status", "createdAt"]
+    },
+    "Pitch": {
+      "title": "Pitch",
+      "description": "A pitch from a creator to a business for services.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string", "description": "User ID of the creator who sent the pitch" },
+        "clientId": { "type": "string", "description": "User ID of the client who received the pitch" },
+        "briefId": { "type": "string", "description": "Optional brief ID this pitch is for" },
+        "title": { "type": "string", "description": "Pitch title" },
+        "description": { "type": "string", "description": "Pitch description" },
+        "budget": { "type": "number", "description": "Proposed budget" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected", "countered"], "description": "Pitch status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the pitch was created" }
+      },
+      "required": ["creatorId", "clientId", "title", "description", "budget", "status", "createdAt"]
+    },
+    "VideoReview": {
+      "title": "VideoReview",
+      "description": "Video review of a local business by a creator",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string", "description": "ID of the business being reviewed" },
+        "creatorId": { "type": "string", "description": "ID of the creator who made the review" },
+        "videoUrl": { "type": "string", "description": "URL to the video review" },
+        "thumbnailUrl": { "type": "string", "description": "URL to the video thumbnail" },
+        "rating": { "type": "number", "description": "Rating from 1 to 5" },
+        "comment": { "type": "string", "description": "Textual review comment" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the review was created" }
+      },
+      "required": ["businessId", "creatorId", "videoUrl", "thumbnailUrl", "rating", "comment", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Business lead submissions"
+    },
+    "/creatorApplications/{appId}": {
+      "schema": "CreatorApplication",
+      "description": "Creator application submissions"
+    },
+    "/payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Payment records"
+    },
+    "/campaignBriefs/{briefId}": {
+      "schema": "CampaignBrief",
+      "description": "Campaign briefs"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "User notifications"
+    },
+    "/chats/{chatId}": {
+      "schema": "Chat",
+      "description": "Chat conversations"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages within a chat"
+    },
+    "/blocks/{blockId}": {
+      "schema": "Block",
+      "description": "User block records"
+    },
+    "/adTemplates/{templateId}": {
+      "schema": "AdTemplate",
+      "description": "Global ad spot templates"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Creator booking records"
+    },
+    "/favorites/{favoriteId}": {
+      "schema": "Favorite",
+      "description": "User favorite records"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Creator task records"
+    },
+    "/pitches/{pitchId}": {
+      "schema": "Pitch",
+      "description": "Creator pitch records"
+    },
+    "/videoReviews/{reviewId}": {
+      "schema": "VideoReview",
+      "description": "Video reviews of businesses"
+    }
+  }
+}
